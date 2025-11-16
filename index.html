@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Encyclopedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Food Encyclopedia</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="encyclopedia.html">Global Cuisines</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" placeholder="Search for food or restaurants...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Discover Global Flavors</h1>
+                <p>Explore cuisines, dishes, and cultures from around the world</p>
+                <div class="hero-buttons">
+                    <button class="cta-button">Start Exploring</button>
+                    <a href="encyclopedia.html" class="global-button">View Full Encyclopedia</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section id="categories" class="categories">
+            <h2>Food Categories</h2>
+            <div class="category-grid">
+                <a href="local-cuisine.html" class="category-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Local Cuisine</h3>
+                </a>
+                <a href="fast-food.html" class="category-card">
+                    <i class="fas fa-pizza-slice"></i>
+                    <h3>Fast Food</h3>
+                </a>
+                <a href="cafes.html" class="category-card">
+                    <i class="fas fa-coffee"></i>
+                    <h3>Cafés</h3>
+                </a>
+                <a href="desserts.html" class="category-card">
+                    <i class="fas fa-ice-cream"></i>
+                    <h3>Desserts</h3>
+                </a>
+            </div>
+        </section>
+
+        <!-- RESTAURANTS -->
+        <section id="restaurants" class="restaurants">
+            <h2>Featured Restaurants</h2>
+            <div class="restaurant-grid">
+                <!-- (same as before) -->
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Local Bites">
+                    <div class="restaurant-info">
+                        <h3>Local Bites</h3>
+                        <p>Traditional local cuisine</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                </div>
+                <!-- repeat other two -->
+            </div>
+        </section>
+
+        <section id="global-cuisines" class="global-cuisines">
+            <h2>Explore Global Cuisines</h2>
+            <p>Dive deep into culinary traditions</p>
+            <a href="encyclopedia.html" class="explore-button">View Encyclopedia</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Your ultimate guide to world cuisines.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="encyclopedia.html">Global Cuisines</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@foodencyclopedia.com</p>
+                <p>Phone: (123) 456-7890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Food Encyclopedia. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

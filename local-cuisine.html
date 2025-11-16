@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Cuisine – Food Encyclopedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="encyclopedia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Food Encyclopedia</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="local-cuisine.html">Local Cuisine</a></li>
+                <li><a href="fast-food.html">Fast Food</a></li>
+                <li><a href="cafes.html">Cafés</a></li>
+                <li><a href="desserts.html">Desserts</a></li>
+                <li><a href="encyclopedia.html">Global Cuisines</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" placeholder="Search local dishes...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;">
+            <div class="hero-content">
+                <h1>Local Cuisine</h1>
+                <p>Discover authentic flavors from your region</p>
+            </div>
+        </section>
+
+        <!-- DISH GRID -->
+        <section class="countries">
+            <h2>Featured Local Dishes</h2>
+            <div class="country-grid" id="local-grid">
+                <!-- Filled by JS below -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>About</h3><p>Your guide to world cuisines.</p></div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="local-cuisine.html">Local Cuisine</a></li>
+                    <li><a href="encyclopedia.html">Global Cuisines</a></li>
+                </ul>
+            </div>
+            <div class="footer-section"><h3>Contact</h3><p>info@foodencyclopedia.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 Food Encyclopedia. All rights reserved.</p></div>
+    </footer>
+
+    <!-- WORKING SCRIPT WITH REAL IMAGES -->
+    <script>
+        const localCuisines = [
+    // INDIA
+    { name: "Butter Chicken", img: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170", desc: "Creamy tomato-based curry with tender tandoori chicken." },
+    { name: "Biryani", img: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1974", desc: "Fragrant spiced rice layered with marinated meat or veggies." },
+    { name: "Masala Dosa", img: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFzYWxhJTIwZG9zYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Crispy fermented crepe filled with spiced potatoes." },
+
+    // USA
+    { name: "Hamburger", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", desc: "Juicy beef patty with lettuce, tomato, and cheese in a bun." },
+    { name: "BBQ Ribs", img: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=735", desc: "Slow-smoked pork ribs glazed with tangy barbecue sauce." },
+    { name: "Apple Pie", img: "https://plus.unsplash.com/premium_photo-1694336203192-c9e7f2891b95?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=765", desc: "Flaky crust filled with cinnamon-spiced apples." },
+
+    // BRAZIL
+    { name: "Feijoada", img: "https://media.istockphoto.com/id/1187202033/photo/feijoada-brazilian-traditional-food.webp?a=1&b=1&s=612x612&w=0&k=20&c=t8js_08Y0WAAHvaCJ_ShQVIWHM9Ujkq9qFikzIDUn98=", desc: "Hearty black bean stew with pork, served with rice and oranges." },
+    { name: "Churrasco", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687", desc: "Grilled skewers of seasoned beef, chicken, and sausage." },
+    { name: "Brigadeiro", img: "https://images.unsplash.com/photo-1702982841001-f65535a5a40b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687", desc: "Fudgy chocolate truffles rolled in sprinkles." },
+
+    // UK
+    { name: "Fish and Chips", img: "https://images.unsplash.com/photo-1697748836791-9ddf7e616ece?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687", desc: "Crispy battered cod with thick-cut fries and mushy peas." },
+    { name: "Sunday Roast", img: "https://plus.unsplash.com/premium_photo-1697537044701-603f1c5de5b5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c3VuZGF5JTIwcm9hc3R8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Roast beef with Yorkshire pudding, gravy, and veggies." },
+    { name: "Scones", img: "https://plus.unsplash.com/premium_photo-1715514974066-8be810fbfa12?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8c2NvbmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Warm pastries with clotted cream and strawberry jam." },
+
+    // CANADA
+    { name: "Poutine", img: "https://images.unsplash.com/photo-1647482770207-4e8f5ba7b33e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cG91dGluZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Fries topped with cheese curds and hot gravy." },
+    { name: "Butter Tarts", img: "https://images.unsplash.com/photo-1630853480725-73cc3e4fb05e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YnV0dGVyJTIwdGFydHN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Sweet pastry filled with butter, sugar, and raisins." },
+    { name: "Tourtière", img: "https://plus.unsplash.com/premium_photo-1694981405366-0ffd13044535?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VG91cnRpJUMzJUE4cmV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Spiced meat pie from Quebec, often with pork." },
+
+    // FRANCE
+    { name: "Crêpes", img: "https://images.unsplash.com/photo-1519676867240-f03562e64548?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Q3IlQzMlQUFwZXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Thin pancakes filled with Nutella, ham, or cheese." },
+    { name: "Coq au Vin", img: "https://images.unsplash.com/photo-1593536748725-ad33f6798999?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGNoaWNrZW4lMjBhbmQlMjBtdXNocm9vbXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Chicken braised in red wine with mushrooms and onions." },
+    { name: "Ratatouille", img: "https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8UmF0YXRvdWlsbGV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Provençal vegetable stew with eggplant, zucchini, and tomatoes." },
+
+    // ITALY
+    { name: "Pizza Margherita", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", desc: "Classic Neapolitan pizza with tomato, mozzarella, and basil." },
+    { name: "Pasta Carbonara", img: "https://images.unsplash.com/photo-1579631542720-3a87824fff86?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8UGFzdGElMjBDYXJib25hcmF8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Spaghetti with egg, cheese, pancetta, and black pepper." },
+    { name: "Tiramisu", img: "https://images.unsplash.com/photo-1710106519622-8c49d0bcff2f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8VGlyYW1pc3V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Coffee-soaked ladyfingers with mascarpone and cocoa." },
+
+    // JAPAN
+    { name: "Sushi", img: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", desc: "Vinegared rice with fresh fish, avocado, or veggies." },
+    { name: "Ramen", img: "https://images.unsplash.com/photo-1555126634-323283e090fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", desc: "Noodle soup in rich broth with pork, egg, and nori." },
+    { name: "Tempura", img: "https://images.unsplash.com/photo-1650143987591-8e2d4231a8d6?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dGVtcHVyYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Lightly battered and fried shrimp or vegetables." },
+
+    // MEXICO
+    { name: "Tacos al Pastor", img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", desc: "Spit-grilled pork with pineapple, onion, and cilantro." },
+    { name: "Mole Poblano", img: "https://plus.unsplash.com/premium_photo-1664475990295-e4518c63edaf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TW9sZSUyMFBvYmxhbm98ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Rich sauce with chili, chocolate, and spices over chicken." },
+    { name: "Guacamole", img: "https://images.unsplash.com/photo-1620019989549-bbb873b6612d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8R3VhY2Ftb2xlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Creamy avocado dip with lime, onion, and tomato." },
+
+    // THAILAND
+    { name: "Pad Thai", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", desc: "Stir-fried rice noodles with shrimp, peanuts, and lime." },
+    { name: "Tom Yum Goong", img: "https://media.istockphoto.com/id/1392660302/photo/tom-yam-kung-prawn-and-lemon-soup-with-mushrooms-thai-food-in-wooden-bowl-top-view.webp?a=1&b=1&s=612x612&w=0&k=20&c=YccQ9gm5MoTERjSq2dNBr9IALBB-HQ8sl-LeBXEhKnA=", desc: "Spicy and sour shrimp soup with lemongrass and chili." },
+    { name: "Green Curry", img: "https://images.unsplash.com/photo-1707056924965-2c687206af67?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Z3JlZW4lMjBjdXJyeXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Coconut milk curry with Thai eggplant and basil." }
+];
+
+        document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('local-grid'); // or any grid ID
+        localCuisines.forEach(dish => {
+            const card = document.createElement('div');
+            card.className = 'country-card';
+            card.innerHTML = `
+                <img src="${dish.img}" alt="${dish.name}" onerror="this.src='https://via.placeholder.com/800?text=No+Image';">
+                <div class="country-info">
+                    <h3>${dish.name}</h3>
+                    <p>${dish.desc}</p>
+                </div>`;
+            grid.appendChild(card);
+        });
+    });
+    </script>
+</body>
+</html>

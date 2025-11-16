@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desserts – Food Encyclopedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="encyclopedia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Food Encyclopedia</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="local-cuisine.html">Local Cuisine</a></li>
+                <li><a href="fast-food.html">Fast Food</a></li>
+                <li><a href="cafes.html">Cafés</a></li>
+                <li><a href="desserts.html">Desserts</a></li>
+                <li><a href="encyclopedia.html">Global Cuisines</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" placeholder="Search desserts...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;">
+            <div class="hero-content">
+                <h1>Sweet Endings</h1>
+                <p>Indulge in the world of desserts</p>
+            </div>
+        </section>
+
+        <section class="countries">
+            <h2>Favorite Desserts</h2>
+            <div class="country-grid" id="dessert-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>About</h3><p>Your guide to world cuisines.</p></div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="desserts.html">Desserts</a></li>
+                    <li><a href="encyclopedia.html">Global Cuisines</a></li>
+                </ul>
+            </div>
+            <div class="footer-section"><h3>Contact</h3><p>info@foodencyclopedia.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 Food Encyclopedia. All rights reserved.</p></div>
+    </footer>
+
+    <script src="dish-images.js"></script>
+    <script>
+       const dessertItems = [
+    // === CLASSIC CAKES & PASTRIES ===
+    { name: "Tiramisu", img: "https://images.unsplash.com/photo-1567608286687-394db5f7520a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8VGlyYW1pc3V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Italian coffee-soaked ladyfingers layered with mascarpone and cocoa." },
+    { name: "Crème Brûlée", img: "https://plus.unsplash.com/premium_photo-1713816698618-c0f76a174627?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Q3IlQzMlQThtZSUyMEJyJUMzJUJCbCVDMyVBOWV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Silky vanilla custard with a caramelized sugar crust." },
+    { name: "Chocolate Lava Cake", img: "https://images.unsplash.com/photo-1511911063855-2bf39afa5b2e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Q2hvY29sYXRlJTIwTGF2YSUyMENha2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Warm chocolate cake with a gooey molten center." },
+    { name: "Cheesecake", img: "https://plus.unsplash.com/premium_photo-1723651343962-75cd6cc5c308?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Q2hlZXNlY2FrZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Creamy New York-style with graham cracker crust and berry topping." },
+
+    // === ICE CREAM & FROZEN ===
+    { name: "Gelato", img: "https://plus.unsplash.com/premium_photo-1683147864503-e96f9b30db56?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8R2VsYXRvfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Dense Italian ice cream – try pistachio or stracciatella." },
+    { name: "Mochi Ice Cream", img: "https://plus.unsplash.com/premium_photo-1701104846200-9cbfccc8a457?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8TW9jaGklMjBJY2UlMjBDcmVhbXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Chewy rice dough wrapped around premium ice cream." },
+    { name: "Halo-Halo", img: "https://images.unsplash.com/photo-1708782343454-5d66dda6e107?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fEhhbG8tSGFsbyUyMGljZSUyMGNyZWFtfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Filipino shaved ice with sweet beans, jellies, leche flan, and ube." },
+    { name: "Affogato", img: "https://images.unsplash.com/photo-1696522692156-7340b681c3bb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8QWZmb2dhdG98ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Vanilla gelato 'drowned' in hot espresso." },
+
+    // === ASIAN DESSERTS ===
+    { name: "Mango Sticky Rice", img: "https://images.unsplash.com/photo-1711161988375-da7eff032e45?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8TWFuZ28lMjBTdGlja3klMjBSaWNlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Thai sweet glutinous rice with ripe mango and coconut milk." },
+    { name: "Matcha Tiramisu", img: "https://plus.unsplash.com/premium_photo-1695123861830-f53335412fb0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TWF0Y2hhJTIwVGlyYW1pc3V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Japanese twist on tiramisu with green tea and red bean." },
+    { name: "Gulab Jamun", img: "https://images.unsplash.com/photo-1593701461250-d7b22dfd3a77?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170", desc: "Indian milk-solid balls soaked in rose-flavored sugar syrup." },
+    { name: "Dorayaki", img: "https://media.istockphoto.com/id/1389397741/photo/dorayaki.webp?a=1&b=1&s=612x612&w=0&k=20&c=vv4q3tUHDxXXBtiveSOPSVeJMqebpedVGlc1NRuqhAY=", desc: "Japanese pancakes sandwiching sweet red bean paste." },
+
+    // === EUROPEAN & AMERICAN ===
+    { name: "Apple Pie", img: "https://images.unsplash.com/photo-1621743478914-cc8a86d7e7b5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXBwbGUlMjBwaWV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Flaky crust with cinnamon-spiced apples – à la mode optional." },
+    { name: "Éclair", img: "https://images.unsplash.com/photo-1643066873708-bdd52af1f85d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8JUMzJTg5Y2xhaXIlMjBkZXNzZXJ0fGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "French choux pastry filled with cream and topped with chocolate." },
+    { name: "Baklava", img: "https://images.unsplash.com/photo-1617806501553-d3a6a3a7b227?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8QmFrbGF2YXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Layers of filo pastry, nuts, and honey syrup – Greek/Turkish classic." },
+    { name: "Cannoli", img: "https://images.unsplash.com/photo-1667804957652-565b39dcccd4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Q2Fubm9saXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Sicilian crispy shell filled with sweetened ricotta and candied fruit." },
+
+    // === CHOCOLATE & CANDY ===
+    { name: "Brigadeiro", img: "https://images.unsplash.com/photo-1630953899906-d16511a72558?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8QnJpZ2FkZWlyb3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Brazilian fudgy chocolate truffles rolled in sprinkles." },
+    { name: "Macarons", img: "https://plus.unsplash.com/premium_photo-1675806021714-8f33e130a28a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8TWFjYXJvbnN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "French almond meringue cookies with ganache filling." },
+    { name: "Panna Cotta", img: "https://plus.unsplash.com/premium_photo-1713913281148-1098c675ff3a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8UGFubmElMjBDb3R0YXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Italian 'cooked cream' – silky vanilla pudding with berry sauce." },
+
+    // === STREET & FESTIVE ===
+    { name: "Churros", img: "https://plus.unsplash.com/premium_photo-1713687794966-caff63572085?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Q2h1cnJvc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Spanish fried dough with cinnamon sugar and chocolate dip." },
+    { name: "Bebinca", img: "https://media.istockphoto.com/id/1352250764/photo/bebinka-on-platter-close-up-bibik-a-national-dessert-in-goa-india-multi-layer-sweet-pudding.webp?a=1&b=1&s=612x612&w=0&k=20&c=lYdstwwJBProJqC8bbKo4tctR1cHIVJCnNPGrtfczmo=", desc: "Goan layered coconut pancake – 16 layers of sweetness." },
+    { name: "Mooncake", img: "https://images.unsplash.com/photo-1512101638365-72010d90a610?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8TW9vbmNha2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Chinese pastry with lotus paste and salted egg yolk." }
+];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('dessert-grid');
+        dessertItems.forEach(dessert => {
+            const card = document.createElement('div');
+            card.className = 'country-card';
+            card.innerHTML = `
+                <img src="${dessert.img}" alt="${dessert.name}" 
+                     onerror="this.src='https://via.placeholder.com/800x600/FFB6C1/FFFFFF?text=No+Image';"
+                     loading="lazy">
+                <div class="country-info">
+                    <h3>${dessert.name}</h3>
+                    <p>${dessert.desc}</p>
+                </div>`;
+            grid.appendChild(card);
+        });
+    });
+    </script>
+</body>
+</html>

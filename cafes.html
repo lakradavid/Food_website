@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafés – Food Encyclopedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="encyclopedia.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Food Encyclopedia</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="local-cuisine.html">Local Cuisine</a></li>
+                <li><a href="fast-food.html">Fast Food</a></li>
+                <li><a href="cafes.html">Cafés</a></li>
+                <li><a href="desserts.html">Desserts</a></li>
+                <li><a href="encyclopedia.html">Global Cuisines</a></li>
+            </ul>
+            <div class="search-container">
+                <input type="text" placeholder="Search cafés...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('https://plus.unsplash.com/premium_photo-1722600017173-5d11ec63206b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y29mZmV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600') center/cover no-repeat;">
+            <div class="hero-content">
+                <h1>Cafés & Coffee Culture</h1>
+                <p>Relax with a perfect brew</p>
+            </div>
+        </section>
+
+        <section class="countries">
+            <h2>Popular Cafés</h2>
+            <div class="country-grid" id="cafe-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h3>About</h3><p>Your guide to world cuisines.</p></div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="cafes.html">Cafés</a></li>
+                    <li><a href="encyclopedia.html">Global Cuisines</a></li>
+                </ul>
+            </div>
+            <div class="footer-section"><h3>Contact</h3><p>info@foodencyclopedia.com</p></div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 Food Encyclopedia. All rights reserved.</p></div>
+    </footer>
+
+    <script>
+        const cafeItems = [
+    // === COFFEE DRINKS ===
+    { name: "Espresso", img: "https://plus.unsplash.com/premium_photo-1675435644687-562e8042b9db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RXNwcmVzc298ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Bold, concentrated coffee shot brewed under high pressure." },
+    { name: "Cappuccino", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Q2FwcHVjY2lub3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Espresso with steamed milk and a thick foam cap, dusted with cocoa." },
+    { name: "Latte", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fExhdHRlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Smooth espresso with steamed milk and a light foam layer." },
+    { name: "Flat White", img: "https://images.unsplash.com/photo-1616084521924-3dbdfb2e5234?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8RmxhdCUyMFdoaXRlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Velvety microfoam milk poured over a double espresso shot." },
+    { name: "Americano", img: "https://images.unsplash.com/photo-1580661869408-55ab23f2ca6e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8QW1lcmljYW5vfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Espresso diluted with hot water for a lighter, longer drink." },
+    { name: "Macchiato", img: "https://images.unsplash.com/photo-1563731649913-fab41907b535?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8TWFjY2hpYXRvfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Espresso 'marked' with a dollop of frothy milk." },
+
+    // === COLD COFFEE ===
+    { name: "Iced Latte", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8SWNlZCUyMExhdHRlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Chilled espresso with cold milk over ice." },
+    { name: "Cold Brew", img: "https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Q29sZCUyMEJyZXd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Smooth, slow-steeped coffee served cold – less acidic." },
+    { name: "Frappé", img: "https://plus.unsplash.com/premium_photo-1695750679584-b8e21965ef0f?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8RnJhcHAlQzMlQTl8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Greek iced coffee whipped with sugar and served frothy." },
+
+    // === CAFÉ FOOD ===
+    { name: "Croissant", img: "https://plus.unsplash.com/premium_photo-1692809723031-98c72b1871c7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fENyb2lzc2FudHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Buttery, flaky French pastry – plain or filled with chocolate." },
+    { name: "Pain au Chocolat", img: "https://images.unsplash.com/photo-1681218424681-b4f8228ecea9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8UGFpbiUyMGF1JTIwQ2hvY29sYXR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "Flaky pastry with dark chocolate bars baked inside." },
+    { name: "Avocado Toast", img: "https://images.unsplash.com/photo-1687276287139-88f7333c8ca4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=764", desc: "Smashed avocado on sourdough with olive oil, chili, and poached egg." },
+    { name: "Scone with Jam & Cream", img: "https://images.unsplash.com/photo-1588195481396-2224956928f9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8U2NvbmUlMjB3aXRoJTIwSmFtJTIwJTI2JTIwQ3JlYW18ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600", desc: "British classic: warm scone with strawberry jam and clotted cream." },
+
+    
+    // === GLOBAL CAFÉ DRINKS ===
+    { name: "Turkish Coffee", img: "https://plus.unsplash.com/premium_photo-1670684184188-bd6ce82fd366?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8VHVya2lzaCUyMENvZmZlZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Finely ground coffee boiled in a cezve, served unfiltered." },
+    { name: "Café de Olla (Mexico)", img: "https://images.unsplash.com/photo-1666196389175-630e3b80ad91?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2FmJUMzJUE5JTIwZGUlMjBPbGxhfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Cinnamon and piloncillo-spiced coffee brewed in a clay pot." },
+    { name: "Vietnamese Egg Coffee", img: "https://images.unsplash.com/photo-1760769214612-aff51cd270bd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VmlldG5hbWVzZSUyMEVnZyUyMENvZmZlZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600", desc: "Strong coffee topped with whipped egg yolk and condensed milk." },
+    { name: "Kopi Luwak (Indonesia)", img: "https://plus.unsplash.com/premium_photo-1674931348683-c4a3987438db?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8S29waSUyMEx1d2FrfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=600", desc: "Rare coffee from beans digested by civets – smooth and earthy." }
+];
+
+        document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('cafe-grid');
+        cafeItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'country-card';
+            card.innerHTML = `
+                <img src="${item.img}" alt="${item.name}" 
+                     onerror="this.src='https://via.placeholder.com/800x600/4A7C59/FFFFFF?text=No+Image';"
+                     loading="lazy">
+                <div class="country-info">
+                    <h3>${item.name}</h3>
+                    <p>${item.desc}</p>
+                </div>`;
+            grid.appendChild(card);
+        });
+    });
+    </script>
+</body>
+</html>
